@@ -61,6 +61,11 @@ for r in d.get("rules", []):
             extents[rid] = {"name": r["name"], "segments": n, "end_a": [round(e1[0], 6), round(e1[1], 6)], "end_b": [round(e2[0], 6), round(e2[1], 6)],
                             "km_between_ends": round(best[0] ** 0.5 * 111.0, 2)}
             print(f"::notice::EXTENT {rid} {r['name']}: end A {e1[0]:.5f},{e1[1]:.5f}  end B {e2[0]:.5f},{e2[1]:.5f}  ({extents[rid]['km_between_ends']} km apart, {n} segments)")
+        if not n:
+            near = {}
+            for nm, la, lo in cur.execute("SELECT s.name, (a.lat+b.lat)/2, (a.lon+b.lon)/2 FROM seg s JOIN node a ON a.id=s.a JOIN node b ON b.id=s.b WHERE s.name IS NOT NULL AND s.name<>''"):
+                if lat0 <= la <= lat1 and lon0 <= lo <= lon1: near[nm] = near.get(nm, 0) + 1
+            print(f"::notice::NAMES-IN-BOX {rid}: " + "; ".join(f"{k} ({v})" for k, v in sorted(near.items(), key=lambda kv: -kv[1])[:40]))
         tag = "notice" if n else "warning"
         print(f"::{tag}::{rid} {r['name']}: {n} road segments matched on the map" + ("" if n else " - rule will NOT be enforced; fix names/bbox"))
     elif r.get("kind") == "area":
