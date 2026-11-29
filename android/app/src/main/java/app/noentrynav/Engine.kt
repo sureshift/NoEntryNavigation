@@ -316,7 +316,7 @@ class Engine(private val ctx: Context) : SegStore {
         return out.toIntArray()
     }
 
-    private fun nearestNode(p: LatLon, maxM: Double = 90.0): Int {
+    private fun nearestNode(p: LatLon, maxM: Double = 150.0): Int {
         var best = -1; var bd = Double.MAX_VALUE
         for (i in 0 until graph.nNodes) {
             val dy = graph.nodeLat[i] - p.lat
