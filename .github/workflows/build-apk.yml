@@ -38,6 +38,10 @@ jobs:
 
       - name: Check gazette rules against the map
         run: python tools/check_rules.py android/app/src/main/assets/rules.json android/app/src/main/assets/delhi.db
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rule-extents
+          path: rule_extents.json
 
       # ---------- 2. Android app ----------
       - uses: actions/setup-java@v4

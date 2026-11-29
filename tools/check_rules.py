@@ -22,6 +22,7 @@ for n in d.get("notifications", []):
 def bbox_ok(b):
     return isinstance(b, list) and len(b) == 4 and b[0] < b[2] and b[1] < b[3] and 76.8 < b[0] < 77.4 and 28.3 < b[1] < 28.95
 
+extents = {}
 con = sqlite3.connect(db_path)
 cur = con.cursor()
 ids = set()
@@ -39,13 +40,27 @@ for r in d.get("rules", []):
             errors.append(f"{rid}: road rule needs names and a valid bbox"); continue
         lon0, lat0, lon1, lat1 = r["bbox"]
         n = 0
+        pts = []                                   # end points of every matched segment, for the start/end report
         for nm in r["names"]:
             for sid, a, b in cur.execute("SELECT id,a,b FROM seg WHERE name LIKE ?", (f"%{nm}%",)).fetchall():
                 pa = cur.execute("SELECT lat,lon FROM node WHERE id=?", (a,)).fetchone()
                 pb = cur.execute("SELECT lat,lon FROM node WHERE id=?", (b,)).fetchone()
                 if not pa or not pb: continue
                 la, lo = (pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2
-                if lat0 <= la <= lat1 and lon0 <= lo <= lon1: n += 1
+                if lat0 <= la <= lat1 and lon0 <= lo <= lon1:
+                    n += 1
+                    pts.append((pa[0], pa[1])); pts.append((pb[0], pb[1]))
+        if pts:
+            pts = list(set(pts))
+            best = (0, pts[0], pts[0])
+            for i in range(len(pts)):
+                for j in range(i + 1, len(pts)):
+                    dd = (pts[i][0] - pts[j][0]) ** 2 + ((pts[i][1] - pts[j][1]) * 0.88) ** 2
+                    if dd > best[0]: best = (dd, pts[i], pts[j])
+            e1, e2 = sorted([best[1], best[2]], key=lambda q: q[1])           # west end first
+            extents[rid] = {"name": r["name"], "segments": n, "end_a": [round(e1[0], 6), round(e1[1], 6)], "end_b": [round(e2[0], 6), round(e2[1], 6)],
+                            "km_between_ends": round(best[0] ** 0.5 * 111.0, 2)}
+            print(f"::notice::EXTENT {rid} {r['name']}: end A {e1[0]:.5f},{e1[1]:.5f}  end B {e2[0]:.5f},{e2[1]:.5f}  ({extents[rid]['km_between_ends']} km apart, {n} segments)")
         tag = "notice" if n else "warning"
         print(f"::{tag}::{rid} {r['name']}: {n} road segments matched on the map" + ("" if n else " - rule will NOT be enforced; fix names/bbox"))
     elif r.get("kind") == "area":
@@ -55,5 +70,6 @@ for r in d.get("rules", []):
     else:
         errors.append(f"{rid}: kind must be road or area")
 
+json.dump(extents, open('rule_extents.json', 'w'), indent=1)
 for e in errors: print(f"::error::{e}")
 sys.exit(1 if errors else 0)
