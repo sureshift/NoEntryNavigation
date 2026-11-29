@@ -38,6 +38,8 @@ jobs:
 
       - name: Check gazette rules against the map
         run: python tools/check_rules.py android/app/src/main/assets/rules.json android/app/src/main/assets/delhi.db
+      - name: Probe Najafgarh
+        run: python tools/probe_najafgarh.py android/app/src/main/assets/delhi.db
       - uses: actions/upload-artifact@v4
         with:
           name: rule-extents
