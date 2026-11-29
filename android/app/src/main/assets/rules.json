@@ -1224,18 +1224,8 @@
   {
    "id": "R03",
    "notification": "TD-2022-74376",
-   "name": "Phirni / Circular Road, Najafgarh (HGV and MGV)",
-   "kind": "road",
-   "names": [
-    "Phirni",
-    "Circular Road"
-   ],
-   "bbox": [
-    76.955,
-    28.59,
-    77.005,
-    28.628
-   ],
+   "name": "Phirni Road loop, Najafgarh (HGV and MGV)",
+   "kind": "path",
    "vehicles": [
     "mcv",
     "hcv"
@@ -1246,23 +1236,40 @@
      "23:00"
     ]
    ],
-   "effective": 20220812
+   "effective": 20220812,
+   "waypoints": [
+    [
+     28.61191,
+     76.97853
+    ],
+    [
+     28.61477,
+     76.98177
+    ],
+    [
+     28.61493,
+     76.98611
+    ],
+    [
+     28.61228,
+     76.98563
+    ],
+    [
+     28.608999,
+     76.985287
+    ],
+    [
+     28.61191,
+     76.97853
+    ]
+   ],
+   "note": "Loop road: Dhansa Stand, Church, Primary Health Centre, Delhi Gate, Chawla Stand, back to Dhansa Stand. The road between each pair of points is found on the map."
   },
   {
    "id": "R03L",
    "notification": "TD-2022-74376",
-   "name": "Phirni / Circular Road, Najafgarh (LGV peak hours)",
-   "kind": "road",
-   "names": [
-    "Phirni",
-    "Circular Road"
-   ],
-   "bbox": [
-    76.955,
-    28.59,
-    77.005,
-    28.628
-   ],
+   "name": "Phirni Road loop, Najafgarh (LGV peak hours)",
+   "kind": "path",
    "vehicles": [
     "lcv"
    ],
@@ -1276,7 +1283,34 @@
      "23:00"
     ]
    ],
-   "effective": 20220812
+   "effective": 20220812,
+   "waypoints": [
+    [
+     28.61191,
+     76.97853
+    ],
+    [
+     28.61477,
+     76.98177
+    ],
+    [
+     28.61493,
+     76.98611
+    ],
+    [
+     28.61228,
+     76.98563
+    ],
+    [
+     28.608999,
+     76.985287
+    ],
+    [
+     28.61191,
+     76.97853
+    ]
+   ],
+   "note": "Loop road: Dhansa Stand, Church, Primary Health Centre, Delhi Gate, Chawla Stand, back to Dhansa Stand. The road between each pair of points is found on the map."
   },
   {
    "id": "R04",

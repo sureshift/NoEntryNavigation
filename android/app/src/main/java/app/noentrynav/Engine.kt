@@ -316,6 +316,32 @@ class Engine(private val ctx: Context) : SegStore {
         return out.toIntArray()
     }
 
+    private fun nearestNode(p: LatLon, maxM: Double = 90.0): Int {
+        var best = -1; var bd = Double.MAX_VALUE
+        for (i in 0 until graph.nNodes) {
+            val dy = graph.nodeLat[i] - p.lat
+            if (dy > 0.002 || dy < -0.002) continue
+            val d = Geo.flat(graph.nodeLat[i], graph.nodeLon[i], p.lat, p.lon)
+            if (d < bd) { bd = d; best = i }
+        }
+        return if (bd <= maxM) best else -1
+    }
+
+    /** The roads that lie between consecutive landmarks: the fastest road path from each point to the next. Null when a leg cannot be found or wanders far from the straight line. */
+    private fun pathSegs(wp: List<LatLon>): IntArray? {
+        val prof = Profile(false, 0.0, 0.0, 1.0)
+        val nodes = wp.map { nearestNode(it).also { n -> if (n < 0) return null } }
+        val out = LinkedHashSet<Int>()
+        for (i in 0 until nodes.size - 1) {
+            if (nodes[i] == nodes[i + 1]) continue
+            val r = Router.route(graph, prof, null, listOf(Router.Seed(nodes[i], 0.0, 0)), listOf(Router.Goal(nodes[i + 1], 0.0, 0)), wp[i + 1]) ?: return null
+            var len = 0.0
+            for (e in r.edges) { out.add(e shr 1); len += graph.segLen[e shr 1] }
+            if (len > 3 * Geo.dist(wp[i], wp[i + 1]) + 300) return null
+        }
+        return out.toIntArray()
+    }
+
     private fun loadRules() {
         val warns = ArrayList<String>()
         val zs = ArrayList<Zone>()
@@ -385,6 +411,14 @@ class Engine(private val ctx: Context) : SegStore {
                             val ring = listOf(LatLon(b[1], b[0]), LatLon(b[1], b[2]), LatLon(b[3], b[2]), LatLon(b[3], b[0]))
                             zs.add(Zone(nextId++, rid, ao.getString("name"), notif, ring, null, veh, days, wins, eff, to))
                         }
+                    } else if (o.optString("kind") == "path") {
+                        val wa2 = o.getJSONArray("waypoints")
+                        require(wa2.length() in 2..20) { "bad waypoints" }
+                        val wp = (0 until wa2.length()).map { k -> wa2.getJSONArray(k).let { LatLon(it.getDouble(0), it.getDouble(1)) } }
+                        require(wp.all { it.lat in 28.0..29.2 && it.lon in 76.5..77.8 }) { "waypoint outside Delhi" }
+                        val segs = pathSegs(wp)
+                        if (segs == null || segs.isEmpty()) warns.add("${o.optString("name", rid)}: road path not found on the map, so it is not applied to routing")
+                        zs.add(Zone(nextId++, rid, o.getString("name"), notif, emptyList(), segs ?: IntArray(0), veh, days, wins, eff, to))
                     } else {
                         val na2 = o.getJSONArray("names")
                         val names = (0 until na2.length()).map { na2.getString(it) }

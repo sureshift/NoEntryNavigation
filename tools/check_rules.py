@@ -72,8 +72,14 @@ for r in d.get("rules", []):
         for a in r.get("areas", []):
             if not bbox_ok(a.get("bbox")): errors.append(f"{rid}: bad area bbox {a.get('name')}")
         print(f"::notice::{rid} {r['name']}: {len(r.get('areas', []))} areas")
+    elif r.get("kind") == "path":
+        wp = r.get("waypoints") or []
+        if not (2 <= len(wp) <= 20) or not all(76.5 < q[1] < 77.8 and 28.0 < q[0] < 29.2 for q in wp):
+            errors.append(f"{rid}: path rule needs 2-20 waypoints [lat, lon] inside Delhi")
+        else:
+            print(f"::notice::{rid} {r['name']}: path through {len(wp)} landmarks (the app finds the road between each pair)")
     else:
-        errors.append(f"{rid}: kind must be road or area")
+        errors.append(f"{rid}: kind must be road, area or path")
 
 json.dump(extents, open('rule_extents.json', 'w'), indent=1)
 for e in errors: print(f"::error::{e}")
