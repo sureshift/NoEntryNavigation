@@ -1192,7 +1192,15 @@
     ]
    ],
    "effective": 20220812,
-   "note": "Matched by road name (Kalindi Kunj Road toward the Faridabad border); the exact stretch is approximate."
+   "note": "Matched by road name (Kalindi Kunj Road toward the Faridabad border); the exact stretch is approximate.",
+   "from": [
+    28.54292,
+    77.31011
+   ],
+   "to": [
+    28.49911,
+    77.31571
+   ]
   },
   {
    "id": "R02",
@@ -1341,7 +1349,15 @@
      "23:00"
     ]
    ],
-   "effective": 20220812
+   "effective": 20220812,
+   "from": [
+    28.60742,
+    76.94531
+   ],
+   "to": [
+    28.61191,
+    76.97853
+   ]
   },
   {
    "id": "R05",
@@ -1372,7 +1388,15 @@
      "23:00"
     ]
    ],
-   "effective": 20220812
+   "effective": 20220812,
+   "from": [
+    28.67382,
+    76.89947
+   ],
+   "to": [
+    28.61361,
+    76.98025
+   ]
   },
   {
    "id": "R06",
@@ -1403,7 +1427,15 @@
      "23:00"
     ]
    ],
-   "effective": 20220812
+   "effective": 20220812,
+   "from": [
+    28.6288,
+    76.9983
+   ],
+   "to": [
+    28.61697,
+    76.98375
+   ]
   },
   {
    "id": "R07",
@@ -1435,7 +1467,15 @@
      "23:00"
     ]
    ],
-   "effective": 20220812
+   "effective": 20220812,
+   "from": [
+    28.60168,
+    77.04226
+   ],
+   "to": [
+    28.61228,
+    76.98563
+   ]
   },
   {
    "id": "R08",
@@ -1467,7 +1507,15 @@
      "23:00"
     ]
    ],
-   "effective": 20220812
+   "effective": 20220812,
+   "from": [
+    28.60168,
+    77.04226
+   ],
+   "to": [
+    28.63819,
+    77.09949
+   ]
   },
   {
    "id": "R09",
@@ -1499,7 +1547,15 @@
      "23:00"
     ]
    ],
-   "effective": 20220812
+   "effective": 20220812,
+   "from": [
+    28.68803,
+    76.96408
+   ],
+   "to": [
+    28.67894,
+    77.09456
+   ]
   },
   {
    "id": "R10",

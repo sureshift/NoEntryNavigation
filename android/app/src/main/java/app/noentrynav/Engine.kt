@@ -342,6 +342,23 @@ class Engine(private val ctx: Context) : SegStore {
         return out.toIntArray()
     }
 
+    /** Keeps only the matched road pieces that lie between the notified start and end points. */
+    private fun clipSegs(segs: IntArray, a: LatLon, b: LatLon): IntArray {
+        val cosl = Math.cos(Math.toRadians(a.lat))
+        val dx = (b.lon - a.lon) * cosl; val dy = b.lat - a.lat
+        val l2 = dx * dx + dy * dy
+        if (l2 == 0.0) return segs
+        val len = Math.sqrt(l2)
+        return segs.filter { sg ->
+            val la = (graph.nodeLat[graph.segA[sg]] + graph.nodeLat[graph.segB[sg]]) / 2
+            val lo = (graph.nodeLon[graph.segA[sg]] + graph.nodeLon[graph.segB[sg]]) / 2
+            val px = (lo - a.lon) * cosl; val py = la - a.lat
+            val t = (px * dx + py * dy) / l2
+            val perp = Math.abs(px * dy - py * dx) / len
+            t in -0.02..1.02 && perp <= 0.5 * len + 0.003
+        }.toIntArray()
+    }
+
     private fun loadRules() {
         val warns = ArrayList<String>()
         val zs = ArrayList<Zone>()
@@ -422,7 +439,9 @@ class Engine(private val ctx: Context) : SegStore {
                     } else {
                         val na2 = o.getJSONArray("names")
                         val names = (0 until na2.length()).map { na2.getString(it) }
-                        val segs = matchSegs(names, box(o.getJSONArray("bbox")))
+                        var segs = matchSegs(names, box(o.getJSONArray("bbox")))
+                        val fr = o.optJSONArray("from"); val tt = o.optJSONArray("to")
+                        if (fr != null && tt != null) segs = clipSegs(segs, LatLon(fr.getDouble(0), fr.getDouble(1)), LatLon(tt.getDouble(0), tt.getDouble(1)))
                         if (segs.isEmpty()) warns.add("${o.optString("name", rid)}: road not found on the map, so it is not applied to routing")
                         zs.add(Zone(nextId++, rid, o.getString("name"), notif, emptyList(), segs, veh, days, wins, eff, to))
                     }

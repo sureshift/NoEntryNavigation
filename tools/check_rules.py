@@ -47,6 +47,14 @@ for r in d.get("rules", []):
                 pb = cur.execute("SELECT lat,lon FROM node WHERE id=?", (b,)).fetchone()
                 if not pa or not pb: continue
                 la, lo = (pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2
+                if r.get("from") and r.get("to"):
+                    import math
+                    fa, ta = r["from"], r["to"]; cl = math.cos(math.radians(fa[0]))
+                    ddx, ddy = (ta[1] - fa[1]) * cl, ta[0] - fa[0]; l2 = ddx * ddx + ddy * ddy
+                    px, py = (lo - fa[1]) * cl, la - fa[0]
+                    t = (px * ddx + py * ddy) / l2 if l2 else 0.5
+                    perp = abs(px * ddy - py * ddx) / math.sqrt(l2) if l2 else 0
+                    if not (-0.02 <= t <= 1.02 and perp <= 0.5 * math.sqrt(l2) + 0.003): continue
                 if lat0 <= la <= lat1 and lon0 <= lo <= lon1:
                     n += 1
                     pts.append((pa[0], pa[1])); pts.append((pb[0], pb[1]))
