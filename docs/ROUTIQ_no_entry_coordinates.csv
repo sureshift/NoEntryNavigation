@@ -1,0 +1,58 @@
+﻿rule,name,type,vehicles,no-entry hours (every day),point,lat,lon,status
+R01,Agra Canal Road (Kalindi Kunj to Faridabad border),road,LCV/MCV/HCV,"07:00-11:00, 17:00-23:00",start,28.53273,77.31381,Enforced
+R01,Agra Canal Road (Kalindi Kunj to Faridabad border),road,LCV/MCV/HCV,"07:00-11:00, 17:00-23:00",end,28.49911,77.31571,Enforced
+R02,"Pataudi House Road, Daryaganj",road,LCV/MCV/HCV,12:00-15:00,start,,,"NOT ENFORCED - landmark not on map, need pins"
+R03,"Phirni Road loop, Najafgarh (HGV and MGV)",path,MCV/HCV,07:00-23:00,waypoint 1,28.61191,76.97853,Enforced
+R03,"Phirni Road loop, Najafgarh (HGV and MGV)",path,MCV/HCV,07:00-23:00,waypoint 2,28.61477,76.98177,Enforced
+R03,"Phirni Road loop, Najafgarh (HGV and MGV)",path,MCV/HCV,07:00-23:00,waypoint 3,28.61493,76.98611,Enforced
+R03,"Phirni Road loop, Najafgarh (HGV and MGV)",path,MCV/HCV,07:00-23:00,waypoint 4,28.61228,76.98563,Enforced
+R03,"Phirni Road loop, Najafgarh (HGV and MGV)",path,MCV/HCV,07:00-23:00,waypoint 5,28.608999,76.985287,Enforced
+R03,"Phirni Road loop, Najafgarh (HGV and MGV)",path,MCV/HCV,07:00-23:00,waypoint 6,28.61191,76.97853,Enforced
+R03L,"Phirni Road loop, Najafgarh (LGV peak hours)",path,LCV,"07:00-11:00, 17:00-23:00",waypoint 1,28.61191,76.97853,Enforced
+R03L,"Phirni Road loop, Najafgarh (LGV peak hours)",path,LCV,"07:00-11:00, 17:00-23:00",waypoint 2,28.61477,76.98177,Enforced
+R03L,"Phirni Road loop, Najafgarh (LGV peak hours)",path,LCV,"07:00-11:00, 17:00-23:00",waypoint 3,28.61493,76.98611,Enforced
+R03L,"Phirni Road loop, Najafgarh (LGV peak hours)",path,LCV,"07:00-11:00, 17:00-23:00",waypoint 4,28.61228,76.98563,Enforced
+R03L,"Phirni Road loop, Najafgarh (LGV peak hours)",path,LCV,"07:00-11:00, 17:00-23:00",waypoint 5,28.608999,76.985287,Enforced
+R03L,"Phirni Road loop, Najafgarh (LGV peak hours)",path,LCV,"07:00-11:00, 17:00-23:00",waypoint 6,28.61191,76.97853,Enforced
+R04,Dhansa Road,road,LCV/MCV/HCV,"07:00-11:00, 17:00-23:00",start,28.60803,76.94427,Enforced
+R04,Dhansa Road,road,LCV/MCV/HCV,"07:00-11:00, 17:00-23:00",end,28.61182,76.97868,Enforced
+R05,Bahadurgarh Road,road,LCV/MCV/HCV,"07:00-11:00, 17:00-23:00",start,28.67382,76.89947,Enforced
+R05,Bahadurgarh Road,road,LCV/MCV/HCV,"07:00-11:00, 17:00-23:00",end,28.61361,76.98025,Enforced
+R06,Nangloi Road,road,LCV/MCV/HCV,"07:00-11:00, 17:00-23:00",start,28.61693,76.98376,Enforced
+R06,Nangloi Road,road,LCV/MCV/HCV,"07:00-11:00, 17:00-23:00",end,28.62952,76.99819,Enforced
+R07,Shivaji Marg / Najafgarh Road,road,LCV/MCV/HCV,"07:00-11:00, 17:00-23:00",start,28.61256,76.98579,Enforced
+R07,Shivaji Marg / Najafgarh Road,road,LCV/MCV/HCV,"07:00-11:00, 17:00-23:00",end,28.62073,77.04795,Enforced
+R08,Najafgarh Road (Vikas Puri Outer Ring Road to Najafgarh drain),road,LCV/MCV/HCV,"07:00-11:00, 17:00-23:00",start,28.60168,77.04226,Enforced
+R08,Najafgarh Road (Vikas Puri Outer Ring Road to Najafgarh drain),road,LCV/MCV/HCV,"07:00-11:00, 17:00-23:00",end,28.63819,77.09949,Enforced
+R09,Rohtak Road (Tikri border to Peeragarhi),road,LCV/MCV/HCV,"07:00-11:00, 17:00-23:00",start,28.68822,76.96237,Enforced
+R09,Rohtak Road (Tikri border to Peeragarhi),road,LCV/MCV/HCV,"07:00-11:00, 17:00-23:00",end,28.67914,77.09685,Enforced
+R10,Main Nangloi-Najafgarh Road (Nangloi Chowk to Rishal Garden),road,LCV/MCV/HCV,"07:00-11:00, 17:00-23:00",start,28.61735,76.98415,"Enforced (whole road matched by name, no notified end points)"
+R10,Main Nangloi-Najafgarh Road (Nangloi Chowk to Rishal Garden),road,LCV/MCV/HCV,"07:00-11:00, 17:00-23:00",end,28.68225,77.06779,"Enforced (whole road matched by name, no notified end points)"
+R11,"Barapulla Road (Ring Road near INA to Sarai Kale Khan), 24 hours",road,LCV/MCV/HCV,00:00-24:00,start,28.57077,77.20825,"Enforced (whole road matched by name, no notified end points)"
+R11,"Barapulla Road (Ring Road near INA to Sarai Kale Khan), 24 hours",road,LCV/MCV/HCV,00:00-24:00,end,28.57969,77.23405,"Enforced (whole road matched by name, no notified end points)"
+R12,Karol Bagh market,area,LCV/MCV/HCV,12:30-20:00,SW corner,28.642,77.178,Approximate box - verify
+R12,Karol Bagh market,area,LCV/MCV/HCV,12:30-20:00,NE corner,28.655,77.195,Approximate box - verify
+R12,Sadar Bazar market,area,LCV/MCV/HCV,12:30-20:00,SW corner,28.653,77.205,Approximate box - verify
+R12,Sadar Bazar market,area,LCV/MCV/HCV,12:30-20:00,NE corner,28.667,77.22,Approximate box - verify
+R12,Kamla Nagar market,area,LCV/MCV/HCV,12:30-20:00,SW corner,28.678,77.2,Approximate box - verify
+R12,Kamla Nagar market,area,LCV/MCV/HCV,12:30-20:00,NE corner,28.69,77.212,Approximate box - verify
+R12,Gandhi Nagar market,area,LCV/MCV/HCV,12:30-20:00,SW corner,28.654,77.262,Approximate box - verify
+R12,Gandhi Nagar market,area,LCV/MCV/HCV,12:30-20:00,NE corner,28.67,77.28,Approximate box - verify
+R12,Vikas Marg market stretch,area,LCV/MCV/HCV,12:30-20:00,SW corner,28.625,77.265,Approximate box - verify
+R12,Vikas Marg market stretch,area,LCV/MCV/HCV,12:30-20:00,NE corner,28.64,77.31,Approximate box - verify
+R12,Sarojini Nagar market,area,LCV/MCV/HCV,12:30-20:00,SW corner,28.568,77.19,Approximate box - verify
+R12,Sarojini Nagar market,area,LCV/MCV/HCV,12:30-20:00,NE corner,28.581,77.205,Approximate box - verify
+R12,Green Park market,area,LCV/MCV/HCV,12:30-20:00,SW corner,28.553,77.196,Approximate box - verify
+R12,Green Park market,area,LCV/MCV/HCV,12:30-20:00,NE corner,28.568,77.212,Approximate box - verify
+R12,Lajpat Nagar market,area,LCV/MCV/HCV,12:30-20:00,SW corner,28.562,77.23,Approximate box - verify
+R12,Lajpat Nagar market,area,LCV/MCV/HCV,12:30-20:00,NE corner,28.58,77.25,Approximate box - verify
+R12,Yusuf Sarai market,area,LCV/MCV/HCV,12:30-20:00,SW corner,28.545,77.2,Approximate box - verify
+R12,Yusuf Sarai market,area,LCV/MCV/HCV,12:30-20:00,NE corner,28.56,77.216,Approximate box - verify
+R12,Mahipalpur market,area,LCV/MCV/HCV,12:30-20:00,SW corner,28.535,77.115,Approximate box - verify
+R12,Mahipalpur market,area,LCV/MCV/HCV,12:30-20:00,NE corner,28.555,77.135,Approximate box - verify
+R12,Rajouri Garden market,area,LCV/MCV/HCV,12:30-20:00,SW corner,28.64,77.11,Approximate box - verify
+R12,Rajouri Garden market,area,LCV/MCV/HCV,12:30-20:00,NE corner,28.655,77.13,Approximate box - verify
+R12,Tilak Nagar market,area,LCV/MCV/HCV,12:30-20:00,SW corner,28.633,77.082,Approximate box - verify
+R12,Tilak Nagar market,area,LCV/MCV/HCV,12:30-20:00,NE corner,28.648,77.1,Approximate box - verify
+R12,Dwarka Sector 10 market,area,LCV/MCV/HCV,12:30-20:00,SW corner,28.575,77.04,Approximate box - verify
+R12,Dwarka Sector 10 market,area,LCV/MCV/HCV,12:30-20:00,NE corner,28.59,77.055,Approximate box - verify
