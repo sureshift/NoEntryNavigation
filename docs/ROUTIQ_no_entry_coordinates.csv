@@ -54,5 +54,6 @@ R12,Rajouri Garden market,area,LCV/MCV/HCV,12:30-20:00,SW corner,28.64,77.11,App
 R12,Rajouri Garden market,area,LCV/MCV/HCV,12:30-20:00,NE corner,28.655,77.13,Approximate box - verify
 R12,Tilak Nagar market,area,LCV/MCV/HCV,12:30-20:00,SW corner,28.633,77.082,Approximate box - verify
 R12,Tilak Nagar market,area,LCV/MCV/HCV,12:30-20:00,NE corner,28.648,77.1,Approximate box - verify
-R12,Dwarka Sector 10 market,area,LCV/MCV/HCV,12:30-20:00,SW corner,28.575,77.04,Approximate box - verify
-R12,Dwarka Sector 10 market,area,LCV/MCV/HCV,12:30-20:00,NE corner,28.59,77.055,Approximate box - verify
+R12,Dwarka Sector 10 market,area,LCV/MCV/HCV,12:30-20:00,SW corner,28.5882,77.0555,Measured from OSM shop positions
+R12,Dwarka Sector 10 market,area,LCV/MCV/HCV,12:30-20:00,NE corner,28.5915,77.0595,Measured from OSM shop positions
+R12,Dwarka Sector 10 market,area,LCV/MCV/HCV,12:30-20:00,centre,28.58989,77.05728,OSM Sector 10 Market
