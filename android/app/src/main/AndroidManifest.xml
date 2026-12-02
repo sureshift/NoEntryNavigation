@@ -16,6 +16,7 @@
         android:label="@string/app_name"
         android:theme="@style/Theme.NoEntry"
         android:largeHeap="true">
+        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="${admobAppId}" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

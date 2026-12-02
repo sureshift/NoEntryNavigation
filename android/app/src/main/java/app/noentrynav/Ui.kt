@@ -211,6 +211,8 @@ fun MainScreen(vm: NavViewModel) {
 
         Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().onGloballyPositioned { bottomPx = it.size.height }) {
             s.trip?.let { TripBanner(it, vm) }
+            // sponsored strip: only on the home / route-summary screens, never while navigating, reporting or with a pin open
+            AdStrip(show = s.screen == Screen.MAP && !s.navigating && s.pin == null && s.report == ReportStep.NONE && s.trip == null)
             when {
                 s.report == ReportStep.DETAILS -> ReportSheet(s, vm)
                 s.pin != null -> PinSheet(s.pin!!, s.report, vm)

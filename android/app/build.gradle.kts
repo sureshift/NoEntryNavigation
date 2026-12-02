@@ -14,6 +14,11 @@ android {
         targetSdk = 34
         versionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()
         versionName = "1.0." + (System.getenv("VERSION_CODE") ?: "0")
+        // AdMob ids come from CI secrets; without them Google's public TEST ids are used (they show test ads and earn nothing)
+        val admobApp = System.getenv("ADMOB_APP_ID")?.takeIf { it.isNotEmpty() } ?: "ca-app-pub-3940256099942544~3347511713"
+        val admobBanner = System.getenv("ADMOB_BANNER_ID")?.takeIf { it.isNotEmpty() } ?: "ca-app-pub-3940256099942544/6300978111"
+        manifestPlaceholders["admobAppId"] = admobApp
+        buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobBanner\"")
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }   // real phones only; x86 is for emulators
     }
     // One fixed signing key for every build, so a new APK installs over the old one.
@@ -38,7 +43,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
-    buildFeatures { compose = true }
+    buildFeatures { compose = true; buildConfig = true }
 }
 
 dependencies {
@@ -49,5 +54,6 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.6")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+    implementation("com.google.android.gms:play-services-ads:23.3.0")
     implementation("org.maplibre.gl:android-sdk:11.5.2")
 }
