@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   packs:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 340
     strategy:
       fail-fast: false
@@ -43,7 +43,7 @@ jobs:
   catalog:
     needs: packs
     if: always()
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Rebuild feed/catalog.json from the release

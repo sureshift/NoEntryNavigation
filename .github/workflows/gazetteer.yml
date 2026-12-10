@@ -5,7 +5,7 @@ permissions:
   contents: write
 jobs:
   cities:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y osmium-tool && pip install osmium

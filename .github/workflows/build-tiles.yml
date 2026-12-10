@@ -9,7 +9,7 @@ permissions:
   contents: write
 jobs:
   tiles:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 345
     strategy:
       fail-fast: false
@@ -46,7 +46,7 @@ jobs:
   index:
     needs: tiles
     if: always()
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Rebuild feed/tiles.json
