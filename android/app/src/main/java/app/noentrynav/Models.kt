@@ -112,6 +112,8 @@ class Route(
     var warning: String? = null
     var label: String = "Fastest"
     var via: String = ""
+    /** True when the route uses no no-entry road at all, so it is legal at every hour. */
+    var clear: Boolean = false
 }
 
 /** A driver-reported no-entry stretch: from point [a] to point [b] along one road. */

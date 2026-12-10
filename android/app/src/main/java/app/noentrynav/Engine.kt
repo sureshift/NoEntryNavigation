@@ -464,6 +464,23 @@ class Engine(private val ctx: Context) : SegStore {
         return zones.filter { it.isActive(vclass, c.dayIso, c.minute, c.date) }
     }
 
+    /** Rules that are active now or become active during the next [mins] minutes (so a trip that starts before a ban still avoids it). */
+    fun zonesDuring(vclass: String, mins: Int): List<Zone> {
+        val c = now()
+        return zones.filter { z ->
+            (0..mins step 5).any { st ->
+                val t = c.minute + st
+                z.isActive(vclass, ((c.dayIso - 1 + t / 1440) % 7) + 1, t % 1440, c.date)
+            }
+        }
+    }
+
+    /** Every rule that can ever restrict this vehicle, whatever the time of day. */
+    fun zonesEver(vclass: String): List<Zone> {
+        val c = now()
+        return zones.filter { it.enforceable && vclass in it.vehicles && c.date >= it.validFrom && c.date <= it.validTo }
+    }
+
     /** Every rule that matters for this vehicle today, with its timing category (see Zone.status). */
     fun zoneStatuses(vclass: String): List<Pair<Zone, Int>> {
         val c = now()
@@ -559,17 +576,45 @@ class Engine(private val ctx: Context) : SegStore {
             if (pieces != null) warn = "No route avoids every no-entry rule right now. This is the shortest route and it passes restricted roads."
         }
         if (pieces == null) throw RuntimeException("No route found. A vehicle height/weight limit or one-way roads may be blocking every way.")
-        val primary = Planner.buildRoute(pieces, prof, applied)
+        var primary = Planner.buildRoute(pieces, prof, applied)
+        // a ban that starts while the truck is still on the road counts too: re-plan around everything active during the trip
+        if (warn == null) {
+            val trip = zonesDuring(v.key, (primary.timeSec / 60).toInt() + 10)
+            if (trip.size > active.size) {
+                val bl2 = Planner.blockedSegs(graph, trip, so.proj, sd.proj)
+                val p2 = Planner.plan(graph, this@Engine, prof, bl2, so, sd)
+                if (p2 != null) { pieces = p2; primary = Planner.buildRoute(p2, prof, trip.map { Pair(it.id, it.name) }) }
+            }
+        }
         primary.warning = warn
         primary.label = "Fastest"
         primary.via = via(pieces, null)
         val out = ArrayList<Route>()
         out.add(primary)
+        // every road that is ever a no-entry road for this vehicle, at any hour
+        val everBlocked = Planner.blockedSegs(graph, zonesEver(v.key), so.proj, sd.proj)
+        fun touchesRestricted(ps: List<Piece>) = everBlocked != null && ps.any { it.seg >= 0 && everBlocked.get(it.seg) }
+        primary.clear = !touchesRestricted(pieces!!)
 
         val pSegs = segSet(pieces)
         val total = segLenSum(pSegs)
+        var clearSegs: Set<Int>? = null
+        // a route that uses no no-entry road at all, so it is legal at every hour of the day
+        if (!primary.clear && warn == null && everBlocked != null) {
+            try {
+                val pc = Planner.plan(graph, this@Engine, prof, everBlocked, so, sd)
+                if (pc != null) {
+                    val rc = Planner.buildRoute(pc, prof, applied)
+                    if (rc.timeSec <= primary.timeSec * 2.5 + 900) {
+                        rc.label = "No-entry free"; rc.clear = true; rc.via = via(pc, null)
+                        clearSegs = segSet(pc)
+                        out.add(rc)
+                    }
+                }
+            } catch (e: Exception) { /* no clear route */ }
+        }
         if (warn == null && total > 1500.0) {
-            val accepted = ArrayList<Set<Int>>().apply { add(pSegs) }
+            val accepted = ArrayList<Set<Int>>().apply { add(pSegs); clearSegs?.let { add(it) } }
             val alts = ArrayList<Route>()
             for ((fa, fb) in listOf(0.12 to 0.40, 0.30 to 0.60, 0.50 to 0.80, 0.70 to 0.92, 0.20 to 0.75)) {
                 if (alts.size >= 2) break
@@ -591,12 +636,14 @@ class Engine(private val ctx: Context) : SegStore {
                     val r2 = Planner.buildRoute(p2, prof, applied)
                     if (r2.timeSec > primary.timeSec * 1.8 + 600) continue
                     r2.via = via(p2, pSegs)
+                    r2.clear = !touchesRestricted(p2)
                     accepted.add(s2)
                     alts.add(r2)
                 } catch (e: Exception) { /* skip this alternative */ }
             }
             alts.sortBy { it.timeSec }
             alts.forEachIndexed { i, r -> r.label = "Alternative ${i + 1}"; out.add(r) }
+            while (out.size > 3) out.removeAt(out.size - 1)
         }
         out
     }

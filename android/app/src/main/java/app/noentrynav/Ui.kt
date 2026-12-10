@@ -972,7 +972,8 @@ private fun RouteChips(s: UiState, vm: NavViewModel) {
             ) {
                 Text(fmtTime(r.timeSec), color = if (sel) C.Primary else C.Ink, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1)
                 Text(
-                    if (i == 0) "Fastest" else "+$diff min", color = C.Muted, fontSize = 12.sp, maxLines = 1
+                    if (r.clear) "No-entry free" else if (i == 0) "Fastest" else "+$diff min",
+                    color = if (r.clear) C.Ok else C.Muted, fontSize = 12.sp, fontWeight = if (r.clear) FontWeight.Bold else FontWeight.Normal, maxLines = 1
                 )
                 Text(
                     if (r.via.isBlank()) "${"%.1f".format(r.distKm)} km" else "via ${r.via}",
